@@ -83,6 +83,16 @@ gpio_RequestState_t Gpio_Set_PinStateInactive(gpio_PortId_t portId, gpio_PinId_t
 
 ---
 
+## STM32C0 implementation status
+Branch `Dev/STM32C0` (implementation identical to STM32G4): ports A, B, C, F on every device and port D
+on STM32C031, C051, C071, C091, C092 (`GPIO_PORT_D` exists only where the CMSIS instance `GPIOD` is
+defined), port clocks through Rcc (`RCC_PERIPH_GPIOx`, register RCC_IOPENR), alternate functions
+AF0 - AF15 (RM0490 Rev 6 GPIOx_AFRL / AFRH), pin reset through BRR. Unit tests (RegMem, Rcc mocked)
+pass on all 12 STM32C0 configurations. Device errata sheets of STM32C0 are not reviewed for GPIO yet.
+Integration tests are not run on hardware (no STM32C0 board in the inventory).
+
+---
+
 ## 🛠 CMake Integration
 
 1. Include `Gpio_Lib` in your CMake library.
