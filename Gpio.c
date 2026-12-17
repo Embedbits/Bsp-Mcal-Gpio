@@ -170,7 +170,7 @@ gpio_ModuleVersion_t Gpio_Get_ModuleVersion( void )
  * mode, so an output pin starts directly with its inactive level (no glitch).
  * Configuration stops at the first failed step.
  *
- * \param gpioConfig [in]: GPIO pin configuration. Must not be NULL.
+ * \param gpioConfig [in]: GPIO pin configuration. Must not be GPIO_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPIO_REQUEST_OK if request was
  *         success, otherwise returns \ref GPIO_REQUEST_ERROR.
@@ -902,7 +902,7 @@ gpio_RequestState_t Gpio_Set_PinLevel(gpio_PortId_t portId, gpio_PinId_t pinId, 
  *
  * \param portId    [in]: GPIO port identification [GPIOA.GPIOB...]
  * \param pinId     [in]: GPIO pin identification [Pin0,Pin1...]
- * \param pinLevel [out]: Pointer to store actual pin level. Must not be NULL.
+ * \param pinLevel [out]: Pointer to store actual pin level. Must not be GPIO_NULL_PTR.
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
  */
