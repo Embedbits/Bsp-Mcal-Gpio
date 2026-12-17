@@ -156,7 +156,7 @@ void Ut_Gpio_Set_PortActive_ClockActive_DoesNotReactivate( void )
 {
     rcc_FunctionState_t clockState = RCC_FUNCTION_ACTIVE;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOB, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOB, GPIO_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &clockState );
 
@@ -174,7 +174,7 @@ void Ut_Gpio_Set_PortActive_ClockActive_DoesNotReactivate( void )
  */
 void Ut_Gpio_Set_PortActive_RccStateError_ReturnsError( void )
 {
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, NULL, RCC_REQUEST_ERROR );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, GPIO_NULL_PTR, RCC_REQUEST_ERROR );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
 
     TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Set_PortActive( GPIO_PORT_A ) );
@@ -193,7 +193,7 @@ void Ut_Gpio_Set_PortActive_RccActivationError_ReturnsError( void )
 {
     rcc_FunctionState_t clockState = RCC_FUNCTION_INACTIVE;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, GPIO_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &clockState );
     Rcc_Set_PeriphActive_ExpectAndReturn( RCC_PERIPH_GPIOA, RCC_REQUEST_ERROR );
@@ -317,16 +317,16 @@ void Ut_Gpio_Get_PinMode_ReadsModer( void )
 
 
 /**
- * \brief   Gpio_Get_PinMode() rejects NULL pointer.
+ * \brief   Gpio_Get_PinMode() rejects GPIO_NULL_PTR pointer.
  *
- * \details Calls Gpio_Get_PinMode() with NULL output pointer.
+ * \details Calls Gpio_Get_PinMode() with GPIO_NULL_PTR output pointer.
  *
  * \par Expected results
  * - GPIO_REQUEST_ERROR is returned.
  */
 void Ut_Gpio_Get_PinMode_NullPtr_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinMode( GPIO_PORT_A, GPIO_PIN_ID_0, NULL ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinMode( GPIO_PORT_A, GPIO_PIN_ID_0, GPIO_NULL_PTR ) );
 }
 
 /* ========================== ALTERNATE FUNCTION ============================ */
@@ -460,7 +460,7 @@ void Ut_Gpio_Get_PinSpeed_ReadsOspeedr( void )
 /**
  * \brief   Gpio_Get_PinSpeed() rejects invalid arguments.
  *
- * \details Calls the function with invalid port, invalid pin and NULL pointer.
+ * \details Calls the function with invalid port, invalid pin and GPIO_NULL_PTR pointer.
  *
  * \par Expected results
  * - GPIO_REQUEST_ERROR is returned in every case, the output is not written.
@@ -469,9 +469,9 @@ void Ut_Gpio_Get_PinSpeed_InvalidArgs_ReturnsError( void )
 {
     gpio_PinSpeed_t pinSpeed = GPIO_PIN_SPEED_MEDIUM;
 
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinSpeed( GPIO_PORT_CNT, GPIO_PIN_ID_0,   &pinSpeed ) );
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinSpeed( GPIO_PORT_A,   GPIO_PIN_ID_CNT, &pinSpeed ) );
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinSpeed( GPIO_PORT_A,   GPIO_PIN_ID_0,   NULL      ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinSpeed( GPIO_PORT_CNT, GPIO_PIN_ID_0,   &pinSpeed     ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinSpeed( GPIO_PORT_A,   GPIO_PIN_ID_CNT, &pinSpeed     ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinSpeed( GPIO_PORT_A,   GPIO_PIN_ID_0,   GPIO_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( GPIO_PIN_SPEED_MEDIUM, pinSpeed );
 }
@@ -503,7 +503,7 @@ void Ut_Gpio_Get_PinOutType_ReadsOtyper( void )
 /**
  * \brief   Gpio_Get_PinOutType() rejects invalid arguments.
  *
- * \details Calls the function with invalid port, invalid pin and NULL pointer.
+ * \details Calls the function with invalid port, invalid pin and GPIO_NULL_PTR pointer.
  *
  * \par Expected results
  * - GPIO_REQUEST_ERROR is returned in every case, the output is not written.
@@ -512,9 +512,9 @@ void Ut_Gpio_Get_PinOutType_InvalidArgs_ReturnsError( void )
 {
     gpio_PinOutputType_t outType = GPIO_PIN_OUTPUT_OPENDRAIN;
 
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinOutType( GPIO_PORT_CNT, GPIO_PIN_ID_0,   &outType ) );
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinOutType( GPIO_PORT_A,   GPIO_PIN_ID_CNT, &outType ) );
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinOutType( GPIO_PORT_A,   GPIO_PIN_ID_0,   NULL     ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinOutType( GPIO_PORT_CNT, GPIO_PIN_ID_0,   &outType      ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinOutType( GPIO_PORT_A,   GPIO_PIN_ID_CNT, &outType      ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinOutType( GPIO_PORT_A,   GPIO_PIN_ID_0,   GPIO_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( GPIO_PIN_OUTPUT_OPENDRAIN, outType );
 }
@@ -550,7 +550,7 @@ void Ut_Gpio_Get_PinPull_ReadsPupdr( void )
 /**
  * \brief   Gpio_Get_PinPull() rejects invalid arguments.
  *
- * \details Calls the function with invalid port, invalid pin and NULL pointer.
+ * \details Calls the function with invalid port, invalid pin and GPIO_NULL_PTR pointer.
  *
  * \par Expected results
  * - GPIO_REQUEST_ERROR is returned in every case, the output is not written.
@@ -559,9 +559,9 @@ void Ut_Gpio_Get_PinPull_InvalidArgs_ReturnsError( void )
 {
     gpio_PinPullCfg_t pull = GPIO_PIN_PULL_UP;
 
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinPull( GPIO_PORT_CNT, GPIO_PIN_ID_0,   &pull ) );
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinPull( GPIO_PORT_A,   GPIO_PIN_ID_CNT, &pull ) );
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinPull( GPIO_PORT_A,   GPIO_PIN_ID_0,   NULL  ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinPull( GPIO_PORT_CNT, GPIO_PIN_ID_0,   &pull         ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinPull( GPIO_PORT_A,   GPIO_PIN_ID_CNT, &pull         ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinPull( GPIO_PORT_A,   GPIO_PIN_ID_0,   GPIO_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( GPIO_PIN_PULL_UP, pull );
 }
@@ -581,14 +581,14 @@ void Ut_Gpio_Get_PortState_ClockState_ReportedFromRcc( void )
     rcc_FunctionState_t  rccInactive = RCC_FUNCTION_INACTIVE;
     gpio_FunctionState_t portState   = GPIO_FUNCTION_INACTIVE;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOC, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOC, GPIO_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &rccActive );
 
     TEST_ASSERT_EQUAL( GPIO_REQUEST_OK, Gpio_Get_PortState( GPIO_PORT_C, &portState ) );
     TEST_ASSERT_EQUAL( GPIO_FUNCTION_ACTIVE, portState );
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOD, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOD, GPIO_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &rccInactive );
 
@@ -609,7 +609,7 @@ void Ut_Gpio_Get_PortState_RccError_ReturnsError( void )
 {
     gpio_FunctionState_t portState = GPIO_FUNCTION_INACTIVE;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, NULL, RCC_REQUEST_ERROR );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, GPIO_NULL_PTR, RCC_REQUEST_ERROR );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
 
     TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PortState( GPIO_PORT_A, &portState ) );
@@ -744,16 +744,16 @@ void Ut_Gpio_Get_PinLevel_ReadsIdr( void )
 
 
 /**
- * \brief   Gpio_Get_PinLevel() rejects NULL pointer.
+ * \brief   Gpio_Get_PinLevel() rejects GPIO_NULL_PTR pointer.
  *
- * \details Calls Gpio_Get_PinLevel() with NULL output pointer.
+ * \details Calls Gpio_Get_PinLevel() with GPIO_NULL_PTR output pointer.
  *
  * \par Expected results
  * - GPIO_REQUEST_ERROR is returned.
  */
 void Ut_Gpio_Get_PinLevel_NullPtr_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinLevel( GPIO_PORT_A, GPIO_PIN_ID_0, NULL ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Get_PinLevel( GPIO_PORT_A, GPIO_PIN_ID_0, GPIO_NULL_PTR ) );
 }
 
 
@@ -847,16 +847,16 @@ void Ut_Gpio_Init_OutputPin_ConfiguresAllRegisters( void )
 
 
 /**
- * \brief   Gpio_Init() rejects NULL configuration.
+ * \brief   Gpio_Init() rejects GPIO_NULL_PTR configuration.
  *
- * \details Calls Gpio_Init() with NULL pointer.
+ * \details Calls Gpio_Init() with GPIO_NULL_PTR pointer.
  *
  * \par Expected results
  * - GPIO_REQUEST_ERROR is returned, RCC is not called.
  */
 void Ut_Gpio_Init_NullConfig_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Init( NULL ) );
+    TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Init( GPIO_NULL_PTR ) );
 }
 
 
@@ -882,7 +882,7 @@ void Ut_Gpio_Init_PortActivationError_DoesNotTouchRegisters( void )
         .PinActiveLevel = GPIO_PIN_LEVEL_HIGH
     };
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, NULL, RCC_REQUEST_ERROR );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPIOA, GPIO_NULL_PTR, RCC_REQUEST_ERROR );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
 
     TEST_ASSERT_EQUAL( GPIO_REQUEST_ERROR, Gpio_Init( &config ) );
@@ -902,7 +902,7 @@ static void Ut_Gpio_Expect_PortActivation( rcc_PeriphId_t periphId )
 {
     static rcc_FunctionState_t clockState = RCC_FUNCTION_INACTIVE;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( periphId, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( periphId, GPIO_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &clockState );
     Rcc_Set_PeriphActive_ExpectAndReturn( periphId, RCC_REQUEST_OK );
